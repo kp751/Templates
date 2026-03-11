@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Annual Performance Review</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 16px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(180deg, #eef3f8 0%, #f7f9fc 100%);
+            color: #1f2937;
+        }
+
+        .email-container {
+            max-width: 640px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        h2 {
+            margin: 0 0 22px;
+            font-size: 26px;
+            line-height: 1.3;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 0 0 18px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #475467;
+        }
+
+        strong {
+            color: #d9485f;
+            font-weight: 700;
+        }
+
+        .review-box {
+            margin: 26px 0;
+            padding: 22px;
+            background: linear-gradient(180deg, #f8fbfc 0%, #f4f8fa 100%);
+            border: 1px solid #e3edf0;
+            border-left: 5px solid #2a9d8f;
+            border-radius: 12px;
+        }
+
+        .rating {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 8px 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, #2a9d8f 0%, #1f7a73 100%);
+            border-radius: 999px;
+            box-shadow: 0 8px 18px rgba(42, 157, 143, 0.22);
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #2a9d8f 0%, #1f7a73 100%);
+            color: #ffffff !important;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 10px;
+            box-shadow: 0 10px 22px rgba(42, 157, 143, 0.24);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px rgba(42, 157, 143, 0.3);
+        }
+
+        .footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid #eaecf0;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #98a2b3;
+            text-align: center;
+        }
+
+        @media (max-width:600px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .email-container {
+                padding: 22px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <h2>Annual Performance Review - <span th:text="${reviewYear}">Year</span></h2>
+        <p>Dear <span th:text="${employeeName}">Employee</span>,</p>
+
+        <div class="review-box">
+            <p>Your annual performance review for <strong th:text="${reviewYear}">Year</strong> has been completed.</p>
+            <p>Overall Rating: <span class="rating" th:text="${rating}">Rating</span></p>
+        </div>
+
+        <p>This review reflects your performance, achievements, and areas for growth over the past year. We appreciate
+            your dedication and contributions to our team.</p>
+
+        <p>Your manager will schedule a meeting to discuss the review details and set goals for the upcoming year.</p>
+        <a href="#" class="button">View Review Details</a>
+        <p class="footer">Thank you for your continued commitment!<br>
+            HR Department</p>
+    </div>
+</body>
+</html>
